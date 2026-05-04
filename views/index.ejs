@@ -1,0 +1,77 @@
+<%- include('partials/header', { title: 'Список автозапчастей' }) %>
+
+<h2>📋 Каталог автозапчастей</h2>
+
+<form method="get" action="/" class="search-form">
+    <input type="text" name="search" value="<%= searchQuery %>" placeholder="Поиск по названию..." class="search-input">
+    <input type="hidden" name="sort" value="<%= sortField %>">
+    <input type="hidden" name="order" value="<%= sortOrder %>">
+    <input type="hidden" name="page" value="1">
+    <button type="submit" class="btn-search">🔍 Найти</button>
+    <% if (searchQuery) { %>
+        <a href="/?sort=<%= sortField %>&order=<%= sortOrder %>" class="btn-clear">✖ Сбросить</a>
+    <% } %>
+</form>
+
+<div class="sort-bar">
+    <span>Сортировка:</span>
+    <a href="?search=<%= searchQuery %>&sort=name&order=asc&page=1" class="<%= sortField === 'name' && sortOrder === 'asc' ? 'active-sort' : '' %>">
+        Название ▲
+    </a>
+    <a href="?search=<%= searchQuery %>&sort=name&order=desc&page=1" class="<%= sortField === 'name' && sortOrder === 'desc' ? 'active-sort' : '' %>">
+        Название ▼
+    </a>
+</div>
+
+<% if (items.length === 0) { %>
+    <div class="empty-state">
+        <p>Нет данных. Добавьте первую запчасть через вкладку <strong>"Добавить запчасть"</strong>.</p>
+    </div>
+<% } else { %>
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название запчасти</th>
+                <th>Описание / Цена</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% items.forEach(item => { %>
+                <tr>
+                    <td><%= item.id %></td>
+                    <td><strong><%= item.name %></strong></td>
+                    <td><%= item.description %></td>
+                    <td class="actions">
+                        <a href="/edit/<%= item.id %>" class="btn-edit">✏️ Редактировать</a>
+                        <a href="/delete/<%= item.id %>" class="btn-delete" onclick="return confirm('Удалить запчасть «<%= item.name %>»?')">🗑️ Удалить</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <% if (totalPages > 1) { %>
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="?search=<%= searchQuery %>&sort=<%= sortField %>&order=<%= sortOrder %>&page=<%= currentPage - 1 %>" class="page-link">◀ Предыдущая</a>
+            <% } %>
+
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a href="?search=<%= searchQuery %>&sort=<%= sortField %>&order=<%= sortOrder %>&page=<%= i %>" class="page-link <%= i === currentPage ? 'active' : '' %>">
+                    <%= i %>
+                </a>
+            <% } %>
+
+            <% if (currentPage < totalPages) { %>
+                <a href="?search=<%= searchQuery %>&sort=<%= sortField %>&order=<%= sortOrder %>&page=<%= currentPage + 1 %>" class="page-link">Следующая ▶</a>
+            <% } %>
+        </div>
+    <% } %>
+<% } %>
+
+</main>
+</div>
+</body>
+</html>

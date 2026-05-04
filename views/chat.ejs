@@ -1,0 +1,39 @@
+<%- include('partials/header-chat', { title: 'WebSocket Чат' }) %>
+
+<div class="chat-container">
+    <div class="chat-sidebar">
+        <h3>👥 Участники (<span id="user-count">0</span>)</h3>
+        <ul id="users-list"></ul>
+    </div>
+    <div class="chat-main">
+        <div class="chat-header">
+            <h3>💬 Общий чат</h3>
+        </div>
+        <ul id="messages-list" class="chat-messages">
+        </ul>
+        <form id="chat-form" class="chat-input-area">
+            <input id="message-input" type="text" placeholder="Введите сообщение..." autocomplete="off" disabled />
+            <button type="submit" id="send-button" disabled>Отправить</button>
+        </form>
+    </div>
+</div>
+
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <h3>👋 Добро пожаловать в чат!</h3>
+        <p>Пожалуйста, представьтесь:</p>
+        <form id="login-form">
+            <input type="text" id="username-input" placeholder="Ваше имя" required maxlength="20" />
+            <button type="submit">Войти в чат</button>
+        </form>
+        <p id="login-error" class="error-message"></p>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/chat.js"></script>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: item ? 'Редактирование' : 'Добавление' }) %>
+
+<h2><%= item ? '✏️ Редактировать запчасть' : '➕ Добавить новую запчасть' %></h2>
+
+<form action="<%= action %>" method="<%= method %>">
+  <div class="form-group">
+    <label for="name">Название запчасти:</label>
+    <input type="text" id="name" name="name" value="<%= item ? item.name : '' %>" required>
+  </div>
+  <div class="form-group">
+    <label for="description">Описание / цена:</label>
+    <textarea id="description" name="description" rows="4" required><%= item ? item.description : '' %></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn-save">Сохранить</button>
+    <a href="/" class="btn-cancel">Отмена</a>
+  </div>
+</form>
+
+</main>
+</div>
+</body>
+</html>
